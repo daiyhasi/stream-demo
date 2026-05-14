@@ -1,0 +1,17 @@
+{
+  "name": "stream-deam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal SRS-backed desktop live streaming app with broadcaster, viewer, and API modules.",
+  "type": "module",
+  "scripts": {
+    "dev": "node apps/api/server.js",
+    "start": "node apps/api/server.js",
+    "srs:up": "docker compose -f infra/srs/docker-compose.yml up -d",
+    "srs:down": "docker compose -f infra/srs/docker-compose.yml down",
+    "srs:logs": "docker compose -f infra/srs/docker-compose.yml logs -f srs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

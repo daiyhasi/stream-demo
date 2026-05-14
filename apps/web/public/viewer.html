@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>播放端 - 桌面直播 Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar">
+        <a class="brand" href="/">Stream Dream</a>
+        <div class="nav-links">
+          <a href="/broadcast/desktop">主播端</a>
+          <a class="active" href="/watch/desktop">播放端</a>
+        </div>
+      </nav>
+
+      <section class="viewer-layout">
+        <section class="player-wrap">
+          <video id="player" controls autoplay muted playsinline></video>
+          <img id="fallbackPlayer" class="fallback-player" alt="">
+          <div id="emptyPlayer" class="empty-state">等待主播开播</div>
+        </section>
+
+        <aside class="panel compact">
+          <p class="eyebrow">H5 播放端</p>
+          <h1>直播播放</h1>
+          <div class="status-grid single">
+            <div>
+              <span>连接</span>
+              <strong id="connectionStatus">连接中</strong>
+            </div>
+            <div>
+              <span>直播</span>
+              <strong id="liveStatus">等待中</strong>
+            </div>
+            <div>
+              <span>观众</span>
+              <strong id="viewerCount">0</strong>
+            </div>
+            <div>
+              <span>编码</span>
+              <strong id="codecStatus">-</strong>
+            </div>
+          </div>
+          <button id="reconnectButton">重新连接</button>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="/viewer.js"></script>
+  </body>
+</html>

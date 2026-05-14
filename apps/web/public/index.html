@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>桌面直播 Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell home">
+      <nav class="topbar">
+        <a class="brand" href="/">Stream Dream</a>
+        <div class="nav-links">
+          <a href="/broadcast/desktop">主播端</a>
+          <a href="/watch/desktop">播放端</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">三端基础原型</p>
+          <h1>本地桌面直播流 Demo</h1>
+          <p class="lead">主播端采集桌面画面，通过 WHIP 推给 SRS，播放端通过 WHEP 低延迟观看。</p>
+          <div class="actions">
+            <a class="button primary" href="/broadcast/desktop">打开主播端</a>
+            <a class="button" href="/watch/desktop">打开播放端</a>
+          </div>
+        </div>
+        <div class="diagram" aria-label="直播链路示意">
+          <div class="node">资源获取端<br><span>getDisplayMedia</span></div>
+          <div class="arrow">→</div>
+          <div class="node">后台处理端<br><span>SRS WHIP/WHEP</span></div>
+          <div class="arrow">→</div>
+          <div class="node">H5 播放端<br><span>WebRTC</span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

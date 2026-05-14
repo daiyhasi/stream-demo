@@ -1,0 +1,14 @@
+name: stream-deam
+
+services:
+  srs:
+    image: ossrs/srs:6
+    container_name: stream-dream-srs
+    command: objs/srs -c conf/rtc.conf
+    environment:
+      CANDIDATE: ${SRS_RTC_EIP:-127.0.0.1}
+    ports:
+      - "1935:1935"
+      - "1985:1985"
+      - "8080:8080"
+      - "8000:8000/udp"

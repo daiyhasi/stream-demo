@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>主播端 - 桌面直播 Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar">
+        <a class="brand" href="/">Stream Dream</a>
+        <div class="nav-links">
+          <a class="active" href="/broadcast/desktop">主播端</a>
+          <a href="/watch/desktop">播放端</a>
+        </div>
+      </nav>
+
+      <section class="workspace">
+        <aside class="panel">
+          <p class="eyebrow">资源获取端</p>
+          <h1>桌面采集与推流</h1>
+          <p class="muted">选择屏幕或窗口后，浏览器会通过 WHIP 把桌面媒体流推给 SRS。</p>
+
+          <div class="status-grid">
+            <div>
+              <span>连接</span>
+              <strong id="connectionStatus">连接中</strong>
+            </div>
+            <div>
+              <span>直播</span>
+              <strong id="liveStatus">未开始</strong>
+            </div>
+            <div>
+              <span>观众</span>
+              <strong id="viewerCount">0</strong>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="startButton" class="primary">开始采集</button>
+            <button id="stopButton" disabled>停止直播</button>
+          </div>
+          <p id="hint" class="hint">首次点击会触发浏览器的屏幕共享授权。</p>
+        </aside>
+
+        <section class="stage">
+          <video id="preview" autoplay muted playsinline></video>
+          <div id="emptyPreview" class="empty-state">等待选择桌面画面</div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/broadcaster.js"></script>
+  </body>
+</html>
